@@ -1,0 +1,1 @@
+pathToInput = "2026/day2/input/"

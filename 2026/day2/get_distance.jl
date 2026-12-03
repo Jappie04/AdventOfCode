@@ -1,4 +1,4 @@
-function get_distance(program, current_pos)
+function get_distance(program :: Vector{Char}, current_pos :: Int64)
     distance = 0
     for instruction in program
         new_pos = pattern[instruction]

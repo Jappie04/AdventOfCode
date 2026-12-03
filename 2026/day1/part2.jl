@@ -1,5 +1,9 @@
 include("orderID.jl")
 
-order = orderID("2026/day1/input/input.txt")
+function part2(fileName :: String)
+    order = orderID(fileName)
 
-answer = order[end] * order[end-1] * order[end-2]
+    answer = order[end] * order[end-1] * order[end-2]
+
+    return answer
+end
