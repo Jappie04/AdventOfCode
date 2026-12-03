@@ -3,8 +3,6 @@ function part2(fileName :: String)
     file = open(fileName)
 
     xycoords, yxcoords, Nrows, Ncolumns = parse_input(file)
-    # @show xycoords
-
 
     Nsquares = 0
     for y₁ in keys(yxcoords)
@@ -25,11 +23,6 @@ function part2(fileName :: String)
                                 x₄ = x₃ - r
                                 y₄ = y₃ - d
                                 if haskey(xycoords, x₄) && y₄ ∈ xycoords[x₄]
-                                    # @show r, d
-                                    # @show x₁, y₁
-                                    # @show x₂, y₂
-                                    # @show x₃, y₃
-                                    # @show x₄, y₄
                                     Nsquares += 1
                                 end
                             end
