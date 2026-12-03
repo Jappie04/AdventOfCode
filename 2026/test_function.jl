@@ -1,5 +1,6 @@
 function testing(pathToInput :: String, test_files :: Vector{Tuple{String, Int}}, func :: Function)
     for (fileName, expected_answer) in test_files
+        println("testing $(fileName)")
         given_answer = func(pathToInput * fileName)
         if given_answer == expected_answer
             nothing
