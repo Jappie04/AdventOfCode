@@ -1,5 +1,5 @@
 init_pos = 50
-open("input.txt") do f
+open("2025/day1/input/input.txt") do f
     current_pos = init_pos
     # println(current_pos)
     number_of_zeros = 0

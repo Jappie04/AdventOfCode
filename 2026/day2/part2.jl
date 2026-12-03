@@ -1,5 +1,5 @@
 include("pattern.jl")
-file = open("2026/day2/input.txt")
+file = open("2026/day2/input/input.txt")
 
 pattern_list = ['r', 'o', 'y', 'g', 'b', 'v']
 current_pos = pattern['r']

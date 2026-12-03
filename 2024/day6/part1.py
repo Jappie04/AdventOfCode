@@ -1,4 +1,4 @@
-test_input = list(open("day6/input.txt").read())
+test_input = list(open("2024/day6/input/input.txt").read())
 # test_input = open("input.txt")
 
 

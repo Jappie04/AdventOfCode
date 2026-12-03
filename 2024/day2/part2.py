@@ -1,4 +1,4 @@
-input = open("input.txt").read().splitlines()
+input = open("2024/day2/input/input.txt").read().splitlines()
 input_reports = [[int(level) for level in line.split()] for line in input]
 
 # test_input = open("test_input.txt").read().splitlines()

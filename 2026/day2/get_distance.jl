@@ -1,4 +1,3 @@
-include("pattern.jl")
 function get_distance(program, current_pos)
     distance = 0
     for instruction in program

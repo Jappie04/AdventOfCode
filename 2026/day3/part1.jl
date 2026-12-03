@@ -1,4 +1,4 @@
-file = open("2026/day3/input.txt")
+file = open("2026/day3/input/input.txt")
 
 xycoords = Dict()
 yxcoords = Dict()

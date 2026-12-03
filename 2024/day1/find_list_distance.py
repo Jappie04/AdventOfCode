@@ -1,4 +1,4 @@
-from list_input import left_list, right_list
+from input.list_input import left_list, right_list
 
 list1_test = [3, 4, 2, 1, 3, 3]
 list2_test = [4, 3, 5, 3, 9, 3]

@@ -1,4 +1,4 @@
-test_input = open("day4/test_input").read()
+test_input = open("2024/day4/input/test_input").read()
 
 row_length = 11
 
