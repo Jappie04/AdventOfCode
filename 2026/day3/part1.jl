@@ -1,27 +1,8 @@
 file = open("2026/day3/input/input.txt")
 
-xycoords = Dict()
-yxcoords = Dict()
-y = 1
-for line in readlines(file)
-    x = 1
-    for char in line
-        if char == '#'
-            if x ∉ keys(xycoords)
-                xycoords[x] = [y]
-            else
-                push!(xycoords[x], y)
-            end
-            if y ∉ keys(yxcoords)
-                yxcoords[y] = [x]
-            else
-                push!(yxcoords[y], x)
-            end
-        end
-        x += 1
-    end
-    y += 1
-end
+include("parse_input.jl")
+
+xycoords, yxcoords, Nlines, Nchars = parse_input(file)
 
 Nsquares = 0
 for y in keys(yxcoords)
