@@ -29,7 +29,7 @@ if myReplace(101, 1, 8) != 808
 end
 
 if myReplace(0, 0, 8) != 8
-    prinln("replace doesnt work on 0")
+    println("replace doesnt work on 0")
 end
 
 if decToOct(123) != 173

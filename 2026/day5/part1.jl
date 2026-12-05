@@ -17,13 +17,32 @@ function myDivide(currentValue :: Int, valueToDivide :: Int)
 end
 
 function myReplace(currentValue :: Int, valueToReplace :: Int, valueToReplaceBy :: Int)
-    currentValueAsArray = split("$currentValue", "")
-    for index in eachindex(currentValueAsArray)
-        if currentValueAsArray[index] == "$valueToReplace"
-            currentValueAsArray[index] = "$valueToReplaceBy"
+    if currentValue == 0
+        if valueToReplace == 0
+            newValue = valueToReplaceBy
+        else
+            newValue = 0
         end
+        return newValue
+    end        
+
+    truncatedValue = currentValue
+    newValueAsArray = []
+    while truncatedValue > 0
+        rightmostDigit = truncatedValue % 10
+        if rightmostDigit == valueToReplace
+            push!(newValueAsArray, valueToReplaceBy)
+        else
+            push!(newValueAsArray, rightmostDigit)
+        end
+        truncatedValue ÷= 10
     end
-    return parse(Int, join(currentValueAsArray))
+
+    newValue = 0
+    for index in length(newValueAsArray):-1:1
+        newValue = myAppend(newValue, newValueAsArray[index])
+    end
+    return newValue
 end
 
 function decToOct(currentValue :: Int)
