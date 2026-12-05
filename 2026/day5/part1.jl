@@ -1,8 +1,8 @@
-function myAppend(currentValue :: Int, valueToAppend :: Int)
+function myAppend(currentValue :: Int, valueToAppend :: Int, base=10)
     if currentValue == 0
         newValue = valueToAppend
     else
-        newValue = currentValue * 10 + valueToAppend
+        newValue = currentValue * base + valueToAppend
     end
 
     return newValue
@@ -57,5 +57,10 @@ function decToOct(currentValue :: Int)
         push!(octReprAsArr, remainder ÷ (8^i)) 
         remainder = remainder % (8^i)
     end
-    return parse(Int, join(octReprAsArr))
+
+    newValue = 0
+    for int in octReprAsArr
+        newValue = myAppend(newValue, int, 10)
+    end
+    return newValue
 end
