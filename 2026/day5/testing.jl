@@ -6,6 +6,9 @@ end
 if myAppend(9, 9) != 99
     println("append function did not make 99")
 end
+if myAppend(123, 5) != 1235
+    println("append function did not work")
+end
 
 if myMultiply(0, 11) != 0
     println("multiply function did not return 0")

@@ -2,7 +2,7 @@ function myAppend(currentValue :: Int, valueToAppend :: Int)
     if currentValue == 0
         newValue = valueToAppend
     else
-        newValue = parse(Int, "$currentValue" * "$valueToAppend")
+        newValue = currentValue * 10 + valueToAppend
     end
 
     return newValue
