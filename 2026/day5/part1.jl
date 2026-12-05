@@ -49,9 +49,9 @@ function decToOct(currentValue :: Int)
     if currentValue < 8
         return currentValue
     end
-    # if currentValue == 8
-    #     return 10
-    # end
+    if currentValue == 8
+        return 10
+    end
 
     max_power = 1
     while currentValue > 8^max_power
