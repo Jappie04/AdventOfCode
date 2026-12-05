@@ -46,6 +46,13 @@ function myReplace(currentValue :: Int, valueToReplace :: Int, valueToReplaceBy 
 end
 
 function decToOct(currentValue :: Int)
+    if currentValue < 8
+        return currentValue
+    end
+    # if currentValue == 8
+    #     return 10
+    # end
+
     max_power = 1
     while currentValue > 8^max_power
         max_power += 1
@@ -78,32 +85,59 @@ function parse_input(fileName :: String)
 
     inputLine = readline(file)
     buttons =  split(inputLine, " ")
-    allButtons = []
+    allButtons = Dict()
     for button in buttons
         buttonText = button[2:end-1]
         lengthButtonText = length(buttonText)
         if lengthButtonText == 1
-            push!(allButtons, (myAppend, parse(Int, buttonText)))
+            addToDict(allButtons, "append", parse(Int, buttonText))
         elseif lengthButtonText == 2
             if buttonText[1] == '*' 
-                push!(allButtons, (myMultiply, parse(Int, buttonText[2])))
+                addToDict(allButtons, "multiply", parse(Int, buttonText[2]))
             elseif buttonText[1] == '/'
-                push!(allButtons, (myDivide, parse(Int, buttonText[2])))
+                addToDict(allButtons, "divide", parse(Int, buttonText[2]))
             end
         elseif lengthButtonText == 3
-            push!(allButtons, (decToOct, ))
+            addToDict(allButtons, "oct", nothing)
         elseif lengthButtonText == 4
             if buttonText == "bksp"
-                push!(allButtons, (bksp, ))
+                addToDict(allButtons, "bksp", nothing)
             elseif buttonText[2:3] == "->"
-                push!(allButtons, (myReplace, (parse(Int, buttonText[1]), parse(Int, buttonText[4]))))
+                addToDict(allButtons, "replace", (parse(Int, buttonText[1]), parse(Int, buttonText[4])))
             end 
         end
     end
 
-    allPossibleValues = Set()
-    firstItPossibleValues = Set()
+    # goes well
 
+
+    firstItPossibleValues = Set(0)
+
+    if haskey(allButtons, "append")
+        for appendValue in allButtons["append"]
+            newValue = appendValue
+            push!(firstItPossibleValues, newValue)
+            push!(allPossibleValues, newValue)
+        end
+    end
+    if haskey(allButtons, "replace")
+        for (valueToReplace, valueToReplaceBy) in allButtons["replace"]
+            if valueToReplace == 0
+                newValue = valueToReplaceBy
+                push!(firstItPossibleValues, newValue)
+                push!(allPossibleValues, newValue)
+            end
+        end
+    end 
+
+    # all goes well
+
+    prevItPossibleValues = firstItPossibleValues
+    for i in 2:3
+        prevItPossibleValues = calculateNextItPossibleValues(prevItPossibleValues, allButtons)
+    end
+
+    return allPossibleValues
 end
 
 function addToDict(dict, key, value)
@@ -112,6 +146,50 @@ function addToDict(dict, key, value)
     else
         dict[key] = [value]
     end
+end
+
+function calculateNextItPossibleValues(prevItPossibleValues :: Set, allButtons :: Dict)
+    global allPossibleValues
+    newItPossibleValues = Set()
+    for possibleValue in prevItPossibleValues
+        for button in keys(allButtons)
+            if button == "append"
+                for valueToAppend in allButtons[button]
+                    newValue = myAppend(possibleValue, valueToAppend)
+                    addToSets(newValue, newItPossibleValues, allPossibleValues)
+                end
+            elseif button == "multiply"
+                for valueToMultiply in allButtons[button]
+                    newValue = myMultiply(possibleValue, valueToMultiply)
+                    addToSets(newValue, newItPossibleValues, allPossibleValues)
+                end
+            elseif button == "divide"
+                for valueToDivide in allButtons[button]
+                    newValue = myDivide(possibleValue, valueToDivide)
+                    addToSets(newValue, newItPossibleValues, allPossibleValues)
+                end
+            elseif button == "oct"
+                newValue = decToOct(possibleValue)
+                addToSets(newValue, newItPossibleValues, allPossibleValues)
+            elseif button == "bksp"
+                newValue = bksp(possibleValue)
+                addToSets(newValue, newItPossibleValues, allPossibleValues)
+            elseif button == "replace"
+                for (valueToReplace, valueToReplaceBy) in allButtons[button]
+                    newValue = myReplace(possibleValue, valueToReplace, valueToReplaceBy)
+                    addToSets(newValue, newItPossibleValues, allPossibleValues)
+                end
+            else
+                println("something went wrong, some extra secret button exists")
+            end
+        end
+    end
+    return newItPossibleValues
+end
+
+function addToSets(newValue :: Int, set1 :: Set, set2 :: Set)
+    push!(set1, newValue)
+    push!(set2, newValue)
 end
 
 

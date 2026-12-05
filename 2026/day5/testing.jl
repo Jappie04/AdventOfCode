@@ -24,6 +24,12 @@ end
 if myDivide(16, 6) != 2
     println("divide doesn't work")
 end
+if myDivide(0, 10) != 0
+    println("divide for 0 doesnt work")
+end
+if myDivide(1, 5) != 0
+    println("divide doesnt work")
+end
 
 if myReplace(101, 1, 8) != 808
     println("replace doesnt work")
@@ -41,6 +47,11 @@ if decToOct(173) != 255
     println("decimal to oct doesnt work")
 end
 
+if decToOct(1) != 1
+    println("oct doesnt work")
+end
+# @show decToOct(10)
+
 if bksp(26) != 2
     println("bksp button doesnt work")
 end
@@ -51,4 +62,6 @@ if bksp(0) != 0
     println("bksp button doesnt work")
 end
 
-part1(pathToInput * "test_input.txt")
+allPossibleValues = Set(0)
+part1(pathToInput * "input.txt")
+println(sum(allPossibleValues))
