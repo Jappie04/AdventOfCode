@@ -64,3 +64,11 @@ function decToOct(currentValue :: Int)
     end
     return newValue
 end
+
+function bksp(currentValue :: Int)
+    if currentValue ÷ 10 == 0
+        return 0
+    end
+
+    return currentValue ÷ 10
+end

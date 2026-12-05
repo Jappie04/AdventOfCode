@@ -39,3 +39,13 @@ end
 if decToOct(173) != 255
     println("decimal to oct doesnt work")
 end
+
+if bksp(26) != 2
+    println("bksp button doesnt work")
+end
+if bksp(2) != 0
+    println("bksp button doesnt work")
+end
+if bksp(0) != 0
+    println("bksp button doesnt work")
+end
