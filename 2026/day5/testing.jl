@@ -1,4 +1,5 @@
 include("part1.jl")
+include("pathToInput.jl")
 
 if myAppend(0, 9) != 9
     println("append function did not replace zero by nine")
@@ -49,3 +50,5 @@ end
 if bksp(0) != 0
     println("bksp button doesnt work")
 end
+
+part1(pathToInput * "test_input.txt")

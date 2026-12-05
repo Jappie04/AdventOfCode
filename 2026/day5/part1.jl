@@ -72,3 +72,49 @@ function bksp(currentValue :: Int)
 
     return currentValue ÷ 10
 end
+
+function parse_input(fileName :: String)
+    file = open(fileName)
+
+    inputLine = readline(file)
+    buttons =  split(inputLine, " ")
+    allButtons = []
+    for button in buttons
+        buttonText = button[2:end-1]
+        lengthButtonText = length(buttonText)
+        if lengthButtonText == 1
+            push!(allButtons, (myAppend, parse(Int, buttonText)))
+        elseif lengthButtonText == 2
+            if buttonText[1] == '*' 
+                push!(allButtons, (myMultiply, parse(Int, buttonText[2])))
+            elseif buttonText[1] == '/'
+                push!(allButtons, (myDivide, parse(Int, buttonText[2])))
+            end
+        elseif lengthButtonText == 3
+            push!(allButtons, (decToOct, ))
+        elseif lengthButtonText == 4
+            if buttonText == "bksp"
+                push!(allButtons, (bksp, ))
+            elseif buttonText[2:3] == "->"
+                push!(allButtons, (myReplace, (parse(Int, buttonText[1]), parse(Int, buttonText[4]))))
+            end 
+        end
+    end
+
+    allPossibleValues = Set()
+    firstItPossibleValues = Set()
+
+end
+
+function addToDict(dict, key, value)
+    if haskey(dict, key)
+        push!(dict[key], value)
+    else
+        dict[key] = [value]
+    end
+end
+
+
+function part1(fileName :: String)
+    parse_input(fileName)
+end
