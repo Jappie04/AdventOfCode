@@ -1,17 +1,13 @@
 function part1(fileName :: String) :: String
-    input = parseInput(fileName)
-    seed = input[1]
-    passwordStart = parse(Int, input[2])
-    passwordLength = parse(Int, input[3])
+    (seed, passwordStart, passwordLength) = parseInput(fileName)
     
-    extendedSeed = extendSeedAlgorithm(seed, passwordStart + passwordLength)
+    (extendedSeed, passwordStart) = extendSeedAlgorithm(seed, passwordStart, passwordLength)
 
-    password = extendedSeed[passwordStart:passwordStart + passwordLength - 1]
-
+    password = getPassword(extendedSeed, passwordStart, passwordLength)
     return password
 end
 
-function parseInput(fileName :: String) :: Vector{String}
+function parseInput(fileName :: String) :: Tuple{String, Int, Int}
 inputFile = open(fileName)
     
     input = []
@@ -20,22 +16,34 @@ inputFile = open(fileName)
     end
     close(inputFile)
 
-    return input
+    seed = input[1]
+    passwordStart = parse(Int, input[2])
+    passwordLength = parse(Int, input[3])
+    return (seed, passwordStart, passwordLength)
 end
 
-function extendSeedAlgorithm(seed :: String, maxLength :: Int) :: String
-    N = 1
-    while length(seed) < maxLength
-        toCopy = seed[N:N+N-1]
+function extendSeedAlgorithm(seed :: String, passwordStart :: Int, passwordLength :: Int) :: Tuple{String, Int}
+    maxLength = passwordStart + passwordLength
+    nIterations = trunc(Int, (-1 + sqrt(1 - 4 * (-2) * (maxLength - length(seed)))) / 2)
+    for N in 1:nIterations+1
+        toCopy = seed[1:N]
         reverseToCopy = toCopy[end:-1:1]
 
         seed *= reverseToCopy
+        seed = seed[2:end]
 
-        N += 1
+        passwordStart -= 1
     end
 
-    return seed
+    return (seed, passwordStart)
 end
 
-password = part1("2026/day8/input/input.txt")
+function getPassword(extendedSeed, passwordStart, passwordLength)
+    return extendedSeed[passwordStart:passwordStart + passwordLength - 1]
+end
+
+password = part1("2026/day8/input/test_input.txt")
 @show password
+
+
+
